@@ -58,16 +58,16 @@ h1 { font-family: var(--font-display); font-weight: 900; font-size: clamp(40px, 
 
 /* Index list */
 .stories { display: flex; flex-direction: column; border-top: 1px solid var(--line); margin-bottom: 72px; }
-.story { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 20px 40px; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.story { display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: 16px 32px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 .thumb { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 10; background: #0d0e12; }
 .thumb canvas { display: block; width: 100%; height: 100%; }
 .thumb .count { position: absolute; left: 12px; bottom: 12px; background: rgba(8,8,10,.7); color: #fff; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
 .story h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.02; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
 .story .num { font-family: var(--font-display); font-weight: 800; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; margin: 0 0 8px; }
-.story p { color: var(--muted); margin: 10px 0 0; max-width: 56ch; }
+.story p { color: var(--muted); margin: 6px 0 0; max-width: 56ch; font-size: 18px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .tag { font-size: 12.5px; font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: var(--surface); }
-.cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-weight: 700; font-size: 15px; color: var(--accent); }
+.cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-weight: 700; font-size: 15px; color: var(--accent); }
 .cta svg { transition: transform .18s; }
 .story:hover .cta svg, .story:focus-visible .cta svg { transform: translateX(4px); }
 .story:hover h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; text-decoration-color: var(--accent); }
@@ -121,7 +121,7 @@ h1 { font-family: var(--font-display); font-weight: 900; font-size: clamp(40px, 
 .next-series span { color: var(--muted); font-weight: 500; font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
 
 footer { border-top: 1px solid var(--line); padding: 32px 0 44px; color: var(--muted); font-size: 14px; }
-footer .wrap { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
+footer .wrap { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
 footer h4 { color: var(--ink); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 8px; }
 footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 footer a { text-decoration: none; }
@@ -155,10 +155,7 @@ footer a:hover { color: var(--ink); }
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#top" data-home aria-current="page">Training library</a>
-      <a href="#book" data-placeholder>Classes</a>
-      <a href="#book" data-placeholder>Coaches</a>
     </nav>
-    <a class="btn primary" href="#book" data-placeholder>Book a class</a>
   </div>
 </header>
 
@@ -168,10 +165,9 @@ footer a:hover { color: var(--ink); }
   <div class="wrap">
     <div>
       <div class="brand" style="margin-bottom:8px">FreeFlow Club</div>
-      Move freely. Master the craft.<br>Our name comes from the Analects of Confucius: 游于艺, “to roam freely in the arts.” Our founder started out as a swim coach, so 游 (to swim, to roam) is where we began.<br>Placeholder clips shown. Swap in your own videos in the CLIPS list.
+      Move freely. Master the craft.<br>Our name comes from the Analects of Confucius: 游于艺, “to roam freely in the arts.” Our founder started out as a swim coach, so 游 (to swim, to roam) is where we began.
     </div>
     <div><h4>Library</h4><ul id="footLinks"></ul></div>
-    <div><h4>Studio</h4><ul><li><a href="#book" data-placeholder>Book a class</a></li><li><a href="#book" data-placeholder>Instagram</a></li><li><a href="#book" data-placeholder>Contact</a></li></ul></div>
   </div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -187,26 +183,10 @@ footer a:hover { color: var(--ink); }
    Clips with none of these show an animated placeholder.
    ============================================================ */
 const CATEGORIES = [
-  { id: "upper-body", name: "Upper Body", color: "#2f5bd8",
-    headline: "Build pressing and pulling strength you can feel in every push-up",
-    blurb: "Chest, back, shoulders and arms. Bench and push-up progressions, rows, and the overhead work we program on Tuesdays.",
-    muscles: ["Chest", "Lats", "Shoulders", "Triceps", "Biceps"], equipment: "Dumbbells, bench, bands", level: "All levels" },
-  { id: "lower-body", name: "Lower Body", color: "#e8402b",
-    headline: "Squat deeper, hinge cleaner and lunge without wobbling",
-    blurb: "Quads, glutes and hamstrings. Squat patterns, deadlift technique and the single-leg work that fixes imbalances.",
-    muscles: ["Quads", "Glutes", "Hamstrings", "Calves"], equipment: "Barbell, kettlebell, box", level: "Beginner to intermediate" },
-  { id: "core", name: "Core", color: "#d99a12",
-    headline: "Brace like you mean it: core work that carries into every lift",
-    blurb: "Anti-rotation, anti-extension and carries. Less crunching, more bracing.",
-    muscles: ["Abs", "Obliques", "Lower back"], equipment: "Mat, cable or band", level: "All levels" },
-  { id: "full-body", name: "Full Body", color: "#1f8f6a",
-    headline: "One session, every muscle: our conditioning finishers",
-    blurb: "Short, hard circuits from our HIIT classes. Use them on days you only have 15 minutes.",
-    muscles: ["Legs", "Shoulders", "Core", "Engine"], equipment: "Kettlebell, bodyweight", level: "Intermediate" },
-  { id: "mobility", name: "Mobility & Recovery", color: "#0f8fa8",
-    headline: "Move better tomorrow: ten minutes for hips, spine and shoulders",
-    blurb: "The cool-down flows from the end of class. Do them on rest days too.",
-    muscles: ["Hips", "Thoracic spine", "Shoulders"], equipment: "Mat, foam roller", level: "All levels" }
+  { id: "upper-body", name: "Upper Body", color: "#2f5bd8", tagline: "Push, pull, press, row." },
+  { id: "lower-body", name: "Lower Body", color: "#e8402b", tagline: "Squat, hinge, lunge, jump." },
+  { id: "full-body", name: "Full Body", color: "#1f8f6a", tagline: "Every muscle, one session." },
+  { id: "mobility", name: "Mobility & Flexibility (Yoga)", word: "YOGA", color: "#0f8fa8", tagline: "Stretch, flow, breathe, restore." }
 ];
 
 const CLIPS = [
@@ -214,12 +194,6 @@ const CLIPS = [
     cues: ["Go light on the weights. Today is all about lots of reps.", "Nice and smooth. If you're swinging, the weight is too heavy.", "Keep your shoulders down, away from your ears. And don't forget to breathe!"] },
   { id: "around-the-worlds", cat: "upper-body", title: "Around the worlds", youtube: "zB9Hs4Anydo", shape: "wide", sets: "3 × 10 each direction",
     cues: ["Grab the weight with both hands and hold it at your chest.", "Circle it around your head nice and close, like you're drawing a halo.", "Keep your hips still and your core tight. Switch directions every set."] },
-  { id: "pushup-progression", cat: "upper-body", title: "Push-up progression", coach: "Dev K.", dur: 48, sets: "3 × 8–12",
-    cues: ["Hands just a little wider than your shoulders.", "Squeeze your glutes so your hips don't sag. Think plank, not banana!", "Lower all the way down, then push the floor away."] },
-  { id: "db-row", cat: "upper-body", title: "Single-arm dumbbell row", coach: "Maya R.", dur: 36, sets: "3 × 10 each side",
-    cues: ["Flat back, one hand on the bench right under your shoulder.", "Pull your elbow back toward your back pocket.", "Take two seconds to lower it. No dropping!"] },
-  { id: "landmine-press", cat: "upper-body", title: "Half-kneeling landmine press", coach: "Dev K.", dur: 41, sets: "3 × 8 each side",
-    cues: ["Kneel tall and squeeze the glute of your down knee.", "Press up and slightly across your body.", "Keep your ribs down. Don't lean back to cheat it up."] },
   { id: "weighted-lunge", cat: "lower-body", title: "Weighted lunge", youtube: "Wg42UwbwuN4", shape: "tall", sets: "3 × 10 each leg",
     cues: ["Take a nice big step, then drop that back knee straight down.", "Keep your front knee right over your toes. Don't let it cave in!", "Push through your front heel to come back up. You've got this."] },
   { id: "rdl-squat-combo", cat: "lower-body", title: "RDL & squat combo", youtube: "eEdWUPttgLQ", shape: "wide", sets: "3 × 8",
@@ -228,24 +202,14 @@ const CLIPS = [
     cues: ["Hold the dumbbells by your sides and get ready to fly.", "Sit into the squat, then jump like you mean it!", "Land soft like a cat, and go right into the next one."] },
   { id: "tempo-pulse", cat: "lower-body", title: "Tempo pulse", youtube: "ylWFTWYU2T0", shape: "tall", sets: "3 × 30 sec",
     cues: ["Listen to the music. Every pulse should land right on the beat.", "Get low and stay there. Yes, your legs will burn. That's the point!", "Don't rush ahead of the music. Let the beat lead you."] },
-  { id: "goblet-squat", cat: "lower-body", title: "Goblet squat", coach: "Maya R.", dur: 39, sets: "4 × 10",
-    cues: ["Hug the weight at your chest, elbows inside your knees.", "Sit down between your heels, like there's a chair way down low.", "Push the floor away to stand up tall."] },
-  { id: "rdl", cat: "lower-body", title: "Romanian deadlift", coach: "Dev K.", dur: 52, sets: "3 × 8",
-    cues: ["Soft knees, then push your hips back.", "Let the weight slide down your thighs, nice and close.", "Stop when you feel that stretch in your hamstrings, then squeeze back up."] },
-  { id: "dead-bug", cat: "core", title: "Dead bug", coach: "Lena O.", dur: 30, sets: "3 × 8 each side",
-    cues: ["Press your lower back into the mat and keep it there.", "Reach your opposite arm and leg away, slow and steady.", "Breathe all the way out as you reach. Feel your abs work!"] },
-  { id: "pallof-press", cat: "core", title: "Pallof press", coach: "Maya R.", dur: 28, sets: "3 × 10 each side",
-    cues: ["Stand sideways to the band, feet a little wider than your hips.", "Press straight out and don't let it twist you.", "Hold it for two seconds. Fight it!"] },
+  { id: "squat-jumps", cat: "lower-body", title: "Squat jumps", youtube: "LKfvUkNO828", shape: "tall", sets: "3 × 10",
+    cues: ["Sit back into your squat, arms ready to swing.", "Explode up together. Try to match your partner, rep for rep!", "Land soft and sink right back into the next squat."] },
   { id: "tempo-squat-press", cat: "full-body", title: "Tempo squat & press", youtube: "vpGQ40imSE8", shape: "tall", sets: "3 × 8",
     cues: ["Count with me: 3, 2, 1… press!", "Take your time on the way down. Slow and controlled wins here.", "Drive up and push the weights overhead in one smooth move. Keep that core tight!"] },
-  { id: "kb-complex", cat: "full-body", title: "Kettlebell complex", coach: "Maya R.", dur: 58, sets: "EMOM 10",
-    cues: ["5 swings, 5 squats, 5 presses. That's one round.", "Try not to put the bell down until the round is done.", "Whatever time is left in the minute is your rest. Enjoy it!"] },
-  { id: "burpee-ladder", cat: "full-body", title: "Burpee ladder finisher", coach: "Andre T.", dur: 45, sets: "1 to 10 reps",
-    cues: ["Add one rep every round: 1, then 2, then 3…", "Step back instead of jumping if you need to. No shame!", "Find a pace you can keep. This isn't a sprint."] },
-  { id: "hip-90-90", cat: "mobility", title: "90/90 hip switches", coach: "Lena O.", dur: 44, sets: "2 × 10 switches",
-    cues: ["Sit tall with both knees bent to 90 degrees.", "Turn your knees side to side, moving from your hips.", "Try it hands-free once you feel ready."] },
-  { id: "open-book", cat: "mobility", title: "Open book thoracic stretch", coach: "Lena O.", dur: 37, sets: "2 × 8 each side",
-    cues: ["Lie on your side with your knees stacked.", "Open your top arm like a book, and follow your hand with your eyes.", "Breathe out as you open up. Let your chest relax."] }
+  { id: "full-body-standing-warm-up", cat: "mobility", title: "Full body standing warm-up", youtube: "ZtZw2EDHTQ4", shape: "wide", sets: "1 round before class",
+    cues: ["Start slow. We're just waking the body up, not working hard yet.", "Move through every joint: neck, shoulders, spine, hips, knees, ankles.", "Breathe with the movement. By the end you should feel warm, loose and ready."] },
+  { id: "walking-warm-up", cat: "mobility", title: "Walking warm-up", youtube: "_R9SFK2HnUY", shape: "tall", sets: "1 round before class",
+    cues: ["Keep moving. Every step is part of the warm-up.", "Let each move flow into the next as you walk.", "Stay tall, breathe, and feel your body warming up."] }
 ];
 /* ============================================================ */
 
@@ -300,7 +264,7 @@ function renderIndex() {
     <section class="intro">
       <p class="eyebrow">Training library</p>
       <h1>Move freely.<br>Master the craft.</h1>
-      <p class="lede">Train by body area with short demo clips from our coaches, grouped by what they work. ${CATEGORIES.length} areas, ${CLIPS.length} clips, ${Math.round(total / 60)} minutes in all. Pick one and follow along.</p>
+      <p class="lede">Short clips from my classes, sorted by body area.</p>
     </section>
     <section class="stories" aria-label="Body areas"></section>`;
   const list = main.querySelector(".stories");
@@ -311,14 +275,13 @@ function renderIndex() {
     a.innerHTML = `
       <div class="thumb"><span class="count">${n} clip${n === 1 ? "" : "s"}</span></div>
       <div>
-        <p class="num">${String(i + 1).padStart(2, "0")} · ${cat.name}</p>
-        <h2>${cat.headline}</h2>
-        <p>${cat.blurb}</p>
-        <div class="tags">${cat.muscles.map(m => `<span class="tag">${m}</span>`).join("")}</div>
-        <span class="cta">Watch the ${cat.name.toLowerCase()} clips ${arrow}</span>
+        <p class="num">${String(i + 1).padStart(2, "0")}</p>
+        <h2>${cat.name}</h2>
+        <p>${cat.tagline}</p>
+        <span class="cta">Watch clips ${arrow}</span>
       </div>`;
     const cv = canvasFor(840, 525);
-    paint(cv, cat.id, cat.color, cat.name.split(" ")[0].toUpperCase());
+    paint(cv, cat.id, cat.color, cat.word || cat.name.split(" ")[0].toUpperCase());
     a.querySelector(".thumb").prepend(cv);
     list.appendChild(a);
   });
@@ -338,22 +301,16 @@ function renderDetail(cat, clipId) {
     <a class="crumb" href="#top" data-home><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All body areas</a>
     <section class="detail-head">
       <div>
-        <p class="eyebrow" style="color:${cat.color}">${cat.name}</p>
-        <h1 style="font-size:clamp(34px,5vw,60px)">${cat.headline}</h1>
-        <p class="lede">${cat.blurb}</p>
+        <p class="eyebrow" style="color:${cat.color}">${list.length} clip${list.length === 1 ? "" : "s"}</p>
+        <h1 style="font-size:clamp(34px,5vw,60px)">${cat.name}</h1>
+        <p class="lede">${cat.tagline}</p>
       </div>
-      <dl class="facts">
-        <div><dt>Clips</dt><dd>${list.length}</dd></div>
-        <div><dt>Total</dt><dd>${fmt(total)}</dd></div>
-        <div><dt>Level</dt><dd>${cat.level}</dd></div>
-      </dl>
     </section>
     <section class="player-wrap">
       <div class="player" id="player"></div>
       <aside class="now" aria-live="polite">
         <div><h3 id="nowTitle"></h3><p class="sub" id="nowSub"></p></div>
         <div><p class="eyebrow" style="margin:0 0 8px">Coach's tips</p><ol class="cues" id="nowCues"></ol></div>
-        <p class="sub" style="margin:0">Equipment: ${cat.equipment}</p>
         <p class="privacy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg><span>Some clips are blurred to protect our clients' privacy.</span></p>
         <div class="actions">
           <button class="btn primary" type="button" id="shareBtn">Copy link to this area</button>
