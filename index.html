@@ -186,7 +186,7 @@ const CATEGORIES = [
   { id: "upper-body", name: "Upper Body", cover: "bkC8TNzqGko", color: "#2f5bd8", tagline: "Push, pull, press, row." },
   { id: "lower-body", name: "Lower Body", cover: "eEdWUPttgLQ", color: "#e8402b", tagline: "Squat, hinge, lunge, jump." },
   { id: "full-body", name: "Full Body", color: "#1f8f6a", tagline: "Every muscle, one session." },
-  { id: "mobility", name: "Mobility & Flexibility (Yoga)", cover: "OrvrBxZqNxU", word: "YOGA", color: "#0f8fa8", tagline: "Stretch, flow, breathe, restore." }
+  { id: "mobility", name: "Mobility & Flexibility (Yoga)", cover: "0RuVMsd8bVo", coverSize: "hq", word: "YOGA", color: "#0f8fa8", tagline: "Stretch, flow, breathe, restore." }
 ];
 
 const CLIPS = [
@@ -206,8 +206,12 @@ const CLIPS = [
     cues: ["Listen to the music. Every pulse should land right on the beat.", "Get low and stay there. Yes, your legs will burn. That's the point!", "Don't rush ahead of the music. Let the beat lead you."] },
   { id: "squat-jumps", cat: "lower-body", title: "Squat jumps", youtube: "LKfvUkNO828", shape: "tall", sets: "3 × 10",
     cues: ["Sit back into your squat, arms ready to swing.", "Explode up together. Try to match your partner, rep for rep!", "Land soft and sink right back into the next squat."] },
+  { id: "lateral-run-burpees", cat: "full-body", title: "Lateral run with burpees", youtube: "TctHNGbw8hI", shape: "tall", sets: "3 rounds",
+    cues: ["Stay low and quick on your feet as you run side to side.", "Drop straight into the burpee. Chest down, then jump up tall.", "Keep a pace you can hold. Steady beats fast and sloppy."] },
   { id: "tempo-squat-press", cat: "full-body", title: "Tempo squat & press", youtube: "vpGQ40imSE8", shape: "tall", sets: "3 × 8",
     cues: ["Count with me: 3, 2, 1… press!", "Take your time on the way down. Slow and controlled wins here.", "Drive up and push the weights overhead in one smooth move. Keep that core tight!"] },
+  { id: "vinyasa-flow", cat: "mobility", title: "Vinyasa flow", youtube: "0RuVMsd8bVo", shape: "wide", sets: "Flow at your own pace",
+    cues: ["One breath, one movement. Let the breath set the pace.", "Move smoothly from pose to pose. No rushing the transitions.", "Take a child's pose whenever you need it. That's part of the practice."] },
   { id: "yoga-warm-up", cat: "mobility", title: "Yoga warm-up", youtube: "OrvrBxZqNxU", shape: "wide", sets: "1 round before class",
     cues: ["Let your breath lead every movement.", "Move slowly and gently. Nothing should feel forced.", "Notice where you feel tight today and give it a little extra time."] },
   { id: "full-body-standing-warm-up", cat: "mobility", title: "Full body standing warm-up", youtube: "ZtZw2EDHTQ4", shape: "wide", sets: "1 round before class",
@@ -296,7 +300,8 @@ function renderIndex() {
         cv.replaceWith(img);
       };
       img.onerror = () => { if (tried === 0) { tried = 1; img.src = `https://i.ytimg.com/vi/${cat.cover}/hqdefault.jpg`; } };
-      img.src = `https://i.ytimg.com/vi/${cat.cover}/maxresdefault.jpg`;
+      if (cat.coverSize === "hq") tried = 1;
+      img.src = `https://i.ytimg.com/vi/${cat.cover}/${cat.coverSize === "hq" ? "hqdefault" : "maxresdefault"}.jpg`;
     }
     list.appendChild(a);
   });
