@@ -60,7 +60,7 @@ h1 { font-family: var(--font-display); font-weight: 900; font-size: clamp(40px, 
 .stories { display: flex; flex-direction: column; border-top: 1px solid var(--line); margin-bottom: 72px; }
 .story { display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: 16px 32px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 .thumb { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 10; background: #0d0e12; }
-.thumb canvas { display: block; width: 100%; height: 100%; }
+.thumb canvas, .thumb .cover { display: block; width: 100%; height: 100%; object-fit: cover; }
 .thumb .count { position: absolute; left: 12px; bottom: 12px; background: rgba(8,8,10,.7); color: #fff; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
 .story h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.02; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
 .story .num { font-family: var(--font-display); font-weight: 800; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; margin: 0 0 8px; }
@@ -183,13 +183,15 @@ footer a:hover { color: var(--ink); }
    Clips with none of these show an animated placeholder.
    ============================================================ */
 const CATEGORIES = [
-  { id: "upper-body", name: "Upper Body", color: "#2f5bd8", tagline: "Push, pull, press, row." },
-  { id: "lower-body", name: "Lower Body", color: "#e8402b", tagline: "Squat, hinge, lunge, jump." },
+  { id: "upper-body", name: "Upper Body", cover: "bkC8TNzqGko", color: "#2f5bd8", tagline: "Push, pull, press, row." },
+  { id: "lower-body", name: "Lower Body", cover: "eEdWUPttgLQ", color: "#e8402b", tagline: "Squat, hinge, lunge, jump." },
   { id: "full-body", name: "Full Body", color: "#1f8f6a", tagline: "Every muscle, one session." },
-  { id: "mobility", name: "Mobility & Flexibility (Yoga)", word: "YOGA", color: "#0f8fa8", tagline: "Stretch, flow, breathe, restore." }
+  { id: "mobility", name: "Mobility & Flexibility (Yoga)", cover: "OrvrBxZqNxU", word: "YOGA", color: "#0f8fa8", tagline: "Stretch, flow, breathe, restore." }
 ];
 
 const CLIPS = [
+  { id: "upper-body-sequence", cat: "upper-body", title: "Upper body sequence", youtube: "bkC8TNzqGko", shape: "wide", sets: "3 rounds",
+    cues: ["Move from one exercise to the next without stopping.", "Keep your shoulders down and your core tight the whole time.", "Pick a weight you can control through every rep."] },
   { id: "upper-body-combo", cat: "upper-body", title: "Upper body combo", youtube: "CRwiTHrpsBc", shape: "tall", sets: "3 × 15",
     cues: ["Go light on the weights. Today is all about lots of reps.", "Nice and smooth. If you're swinging, the weight is too heavy.", "Keep your shoulders down, away from your ears. And don't forget to breathe!"] },
   { id: "around-the-worlds", cat: "upper-body", title: "Around the worlds", youtube: "zB9Hs4Anydo", shape: "wide", sets: "3 × 10 each direction",
@@ -206,6 +208,8 @@ const CLIPS = [
     cues: ["Sit back into your squat, arms ready to swing.", "Explode up together. Try to match your partner, rep for rep!", "Land soft and sink right back into the next squat."] },
   { id: "tempo-squat-press", cat: "full-body", title: "Tempo squat & press", youtube: "vpGQ40imSE8", shape: "tall", sets: "3 × 8",
     cues: ["Count with me: 3, 2, 1… press!", "Take your time on the way down. Slow and controlled wins here.", "Drive up and push the weights overhead in one smooth move. Keep that core tight!"] },
+  { id: "yoga-warm-up", cat: "mobility", title: "Yoga warm-up", youtube: "OrvrBxZqNxU", shape: "wide", sets: "1 round before class",
+    cues: ["Let your breath lead every movement.", "Move slowly and gently. Nothing should feel forced.", "Notice where you feel tight today and give it a little extra time."] },
   { id: "full-body-standing-warm-up", cat: "mobility", title: "Full body standing warm-up", youtube: "ZtZw2EDHTQ4", shape: "wide", sets: "1 round before class",
     cues: ["Start slow. We're just waking the body up, not working hard yet.", "Move through every joint: neck, shoulders, spine, hips, knees, ankles.", "Breathe with the movement. By the end you should feel warm, loose and ready."] },
   { id: "walking-warm-up", cat: "mobility", title: "Walking warm-up", youtube: "_R9SFK2HnUY", shape: "tall", sets: "1 round before class",
@@ -283,6 +287,17 @@ function renderIndex() {
     const cv = canvasFor(840, 525);
     paint(cv, cat.id, cat.color, cat.word || cat.name.split(" ")[0].toUpperCase());
     a.querySelector(".thumb").prepend(cv);
+    if (cat.cover) {
+      const img = new Image();
+      img.alt = ""; img.className = "cover";
+      let tried = 0;
+      img.onload = () => {
+        if (img.naturalWidth < 200 && tried === 0) { tried = 1; img.src = `https://i.ytimg.com/vi/${cat.cover}/hqdefault.jpg`; return; }
+        cv.replaceWith(img);
+      };
+      img.onerror = () => { if (tried === 0) { tried = 1; img.src = `https://i.ytimg.com/vi/${cat.cover}/hqdefault.jpg`; } };
+      img.src = `https://i.ytimg.com/vi/${cat.cover}/maxresdefault.jpg`;
+    }
     list.appendChild(a);
   });
   window.scrollTo(0, 0);
